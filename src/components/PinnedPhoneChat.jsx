@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Video, Info, ChevronLeft, Send, Smile, Image as ImageIcon, Play, Sparkles } from 'lucide-react';
 import AdminAvatar from './AdminAvatar';
+import Card3D from './Card3D';
 import { playPop } from '../utils/sound';
 
 export default function PinnedPhoneChat() {
@@ -254,170 +255,172 @@ export default function PinnedPhoneChat() {
         </div>
       </div>
 
-      {/* Mock Phone Wrapper */}
-      <div className="flex justify-center relative z-10">
-        {/* Phone Frame */}
-        <div className="relative w-full max-w-[390px] h-[680px] bg-[#0c1021] rounded-[48px] p-3 sm:p-3.5 shadow-[0_0_60px_rgba(139,92,246,0.35)] border-[5px] border-slate-700/60 ring-1 ring-white/20 flex flex-col overflow-hidden">
-          {/* Notch */}
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 w-28 h-5 bg-black rounded-full z-30 flex items-center justify-end pr-2.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-slate-900 ring-1 ring-slate-800" />
-          </div>
+      {/* Mock Phone Wrapper with 3D Tilt */}
+      <div className="flex justify-center relative z-10 max-w-[390px] mx-auto">
+        <Card3D maxTilt={10} depth={20} glow={true} className="rounded-[48px]">
+          {/* Phone Frame */}
+          <div className="relative w-full h-[680px] bg-[#0c1021] rounded-[48px] p-3 sm:p-3.5 shadow-[0_0_60px_rgba(139,92,246,0.35)] border-[5px] border-slate-700/60 ring-1 ring-white/20 flex flex-col overflow-hidden">
+            {/* Notch */}
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 w-28 h-5 bg-black rounded-full z-30 flex items-center justify-end pr-2.5">
+              <div className="w-2.5 h-2.5 rounded-full bg-slate-900 ring-1 ring-slate-800" />
+            </div>
 
-          {/* Inner Screen */}
-          <div className="relative flex-1 bg-[#0b0f1f] rounded-[40px] flex flex-col overflow-hidden border border-white/5">
-            {/* Instagram Header */}
-            <div className="pt-7 pb-3 px-4 bg-[#11162b]/90 backdrop-blur-md border-b border-white/10 flex items-center justify-between z-20">
-              <div className="flex items-center space-x-2.5">
-                <ChevronLeft className="w-5 h-5 text-slate-300" />
-                <div className="relative">
-                  <AdminAvatar className="w-9 h-9" />
-                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#11162b]" />
-                </div>
-                <div className="flex flex-col">
-                  <div className="flex items-center space-x-1">
-                    <span className="font-display font-bold text-xs text-white">No Filter GC</span>
-                    <Sparkles className="w-3 h-3 text-pink-400" />
+            {/* Inner Screen */}
+            <div className="relative flex-1 bg-[#0b0f1f] rounded-[40px] flex flex-col overflow-hidden border border-white/5">
+              {/* Instagram Header */}
+              <div className="pt-7 pb-3 px-4 bg-[#11162b]/90 backdrop-blur-md border-b border-white/10 flex items-center justify-between z-20">
+                <div className="flex items-center space-x-2.5">
+                  <ChevronLeft className="w-5 h-5 text-slate-300" />
+                  <div className="relative">
+                    <AdminAvatar className="w-9 h-9" />
+                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#11162b]" />
                   </div>
-                  <span className="text-[10px] text-slate-400 flex items-center space-x-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    <span>Admin @ishki_sen</span>
+                  <div className="flex flex-col">
+                    <div className="flex items-center space-x-1">
+                      <span className="font-display font-bold text-xs text-white">No Filter GC</span>
+                      <Sparkles className="w-3 h-3 text-pink-400" />
+                    </div>
+                    <span className="text-[10px] text-slate-400 flex items-center space-x-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      <span>Admin @ishki_sen</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-2 text-slate-300">
+                  <Phone className="w-4 h-4 hover:text-pink-400 transition-colors cursor-pointer" />
+                  <Video className="w-4 h-4 hover:text-pink-400 transition-colors cursor-pointer" />
+                  <Info className="w-4 h-4 hover:text-pink-400 transition-colors cursor-pointer" />
+                </div>
+              </div>
+
+              {/* Chat Body */}
+              <div className="flex-1 p-3.5 overflow-y-auto space-y-3.5 flex flex-col justify-end">
+                <div className="text-center my-1">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-mono text-slate-400 bg-white/5 border border-white/5">
+                    TODAY • {currentScene.badge.toUpperCase()}
                   </span>
                 </div>
-              </div>
 
-              <div className="flex items-center space-x-2 text-slate-300">
-                <Phone className="w-4 h-4 hover:text-pink-400 transition-colors cursor-pointer" />
-                <Video className="w-4 h-4 hover:text-pink-400 transition-colors cursor-pointer" />
-                <Info className="w-4 h-4 hover:text-pink-400 transition-colors cursor-pointer" />
-              </div>
-            </div>
-
-            {/* Chat Body */}
-            <div className="flex-1 p-3.5 overflow-y-auto space-y-3.5 flex flex-col justify-end">
-              <div className="text-center my-1">
-                <span className="px-3 py-1 rounded-full text-[10px] font-mono text-slate-400 bg-white/5 border border-white/5">
-                  TODAY • {currentScene.badge.toUpperCase()}
-                </span>
-              </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentScene.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.35 }}
-                  className="space-y-3"
-                >
-                  {currentScene.messages.map((msg, index) => (
-                    <motion.div
-                      key={msg.id}
-                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{ duration: 0.3, delay: index * 0.12 }}
-                      className={`flex flex-col ${msg.isMine ? 'items-end' : 'items-start'}`}
-                    >
-                      {!msg.isMine && (
-                        <div className="flex items-center space-x-1 text-[10px] text-slate-400 mb-0.5 ml-2">
-                          <span className={`font-semibold ${msg.isAdmin ? 'text-pink-400' : 'text-slate-300'}`}>
-                            {msg.sender}
-                          </span>
-                          {msg.isAdmin && (
-                            <span className="text-[9px] bg-pink-500/20 text-pink-300 px-1 rounded border border-pink-500/30">
-                              Admin
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentScene.id}
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -15 }}
+                    transition={{ duration: 0.35 }}
+                    className="space-y-3"
+                  >
+                    {currentScene.messages.map((msg, index) => (
+                      <motion.div
+                        key={msg.id}
+                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ duration: 0.3, delay: index * 0.12 }}
+                        className={`flex flex-col ${msg.isMine ? 'items-end' : 'items-start'}`}
+                      >
+                        {!msg.isMine && (
+                          <div className="flex items-center space-x-1 text-[10px] text-slate-400 mb-0.5 ml-2">
+                            <span className={`font-semibold ${msg.isAdmin ? 'text-pink-400' : 'text-slate-300'}`}>
+                              {msg.sender}
                             </span>
-                          )}
-                          <span>•</span>
-                          <span>{msg.time}</span>
-                        </div>
-                      )}
-
-                      <div className="relative group max-w-[82%]">
-                        {msg.isAudio ? (
-                          <div className="px-3.5 py-2.5 rounded-2xl glass-bubble border border-pink-500/30 bg-violet-950/40 text-xs flex items-center space-x-2.5 shadow-lg">
-                            <button
-                              onClick={() => playPop()}
-                              className="w-7 h-7 rounded-full bg-pink-500 flex items-center justify-center text-white cursor-pointer shadow-md shadow-pink-500/40"
-                            >
-                              <Play className="w-3.5 h-3.5 ml-0.5" />
-                            </button>
-                            <div className="flex-1">
-                              <div className="flex items-center space-x-1">
-                                <span className="h-2 w-1 bg-pink-400 rounded-full" />
-                                <span className="h-4 w-1 bg-pink-400 rounded-full" />
-                                <span className="h-6 w-1 bg-violet-400 rounded-full" />
-                                <span className="h-3 w-1 bg-cyan-400 rounded-full" />
-                                <span className="h-5 w-1 bg-pink-400 rounded-full" />
-                                <span className="h-2 w-1 bg-violet-400 rounded-full" />
-                              </div>
-                              <span className="text-[10px] text-pink-300 block font-mono mt-0.5">{msg.audioDuration} Voice note</span>
-                            </div>
+                            {msg.isAdmin && (
+                              <span className="text-[9px] bg-pink-500/20 text-pink-300 px-1 rounded border border-pink-500/30">
+                                Admin
+                              </span>
+                            )}
+                            <span>•</span>
+                            <span>{msg.time}</span>
                           </div>
-                        ) : (
-                          <div
-                            className={`px-3.5 py-2 rounded-2xl text-xs leading-relaxed ${
-                              msg.isMine
+                        )}
+
+                        <div className="relative group max-w-[82%]">
+                          {msg.isAudio ? (
+                            <div className="px-3.5 py-2.5 rounded-2xl glass-bubble border border-pink-500/30 bg-violet-950/40 text-xs flex items-center space-x-2.5 shadow-lg">
+                              <button
+                                onClick={() => playPop()}
+                                className="w-7 h-7 rounded-full bg-pink-500 flex items-center justify-center text-white cursor-pointer shadow-md shadow-pink-500/40"
+                              >
+                                <Play className="w-3.5 h-3.5 ml-0.5" />
+                              </button>
+                              <div className="flex-1">
+                                <div className="flex items-center space-x-1">
+                                  <span className="h-2 w-1 bg-pink-400 rounded-full" />
+                                  <span className="h-4 w-1 bg-pink-400 rounded-full" />
+                                  <span className="h-6 w-1 bg-violet-400 rounded-full" />
+                                  <span className="h-3 w-1 bg-cyan-400 rounded-full" />
+                                  <span className="h-5 w-1 bg-pink-400 rounded-full" />
+                                  <span className="h-2 w-1 bg-violet-400 rounded-full" />
+                                </div>
+                                <span className="text-[10px] text-pink-300 block font-mono mt-0.5">{msg.audioDuration} Voice note</span>
+                              </div>
+                            </div>
+                          ) : (
+                            <div
+                              className={`px-3.5 py-2 rounded-2xl text-xs leading-relaxed ${
+                                msg.isMine
                                 ? 'glass-bubble-mine text-white rounded-br-sm'
                                 : 'glass-bubble text-slate-200 rounded-bl-sm border border-white/10'
-                            }`}
-                          >
-                            <p>{msg.text}</p>
-                          </div>
-                        )}
+                              }`}
+                            >
+                              <p>{msg.text}</p>
+                            </div>
+                          )}
 
-                        {msg.reactions && (
-                          <div
-                            className={`absolute -bottom-2 flex items-center space-x-1 bg-[#1a2035] border border-white/20 rounded-full px-2 py-0.5 text-[9px] shadow-md z-10 ${
-                              msg.isMine ? 'right-2' : 'left-2'
-                            }`}
-                          >
-                            {msg.reactions.map((react, rIdx) => (
-                              <span key={rIdx}>{react}</span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      {msg.isMine && (
-                        <div className="flex items-center space-x-1 text-[9px] text-slate-400 mt-0.5 mr-1 font-mono">
-                          <span>{msg.time}</span>
-                          <span className="text-cyan-400 font-bold">✓✓</span>
+                          {msg.reactions && (
+                            <div
+                              className={`absolute -bottom-2 flex items-center space-x-1 bg-[#1a2035] border border-white/20 rounded-full px-2 py-0.5 text-[9px] shadow-md z-10 ${
+                                msg.isMine ? 'right-2' : 'left-2'
+                              }`}
+                            >
+                              {msg.reactions.map((react, rIdx) => (
+                                <span key={rIdx}>{react}</span>
+                              ))}
+                            </div>
+                          )}
                         </div>
-                      )}
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </AnimatePresence>
 
-              {/* Typing indicator */}
-              <div className="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-white/5 w-max border border-white/5">
-                <span className="text-[10px] text-slate-400">@ishki_sen is typing</span>
-                <div className="flex space-x-1">
-                  <span className="w-1 h-1 bg-pink-400 rounded-full animate-bounce [animation-delay:-0.3s]" />
-                  <span className="w-1 h-1 bg-pink-400 rounded-full animate-bounce [animation-delay:-0.15s]" />
-                  <span className="w-1 h-1 bg-pink-400 rounded-full animate-bounce" />
+                        {msg.isMine && (
+                          <div className="flex items-center space-x-1 text-[9px] text-slate-400 mt-0.5 mr-1 font-mono">
+                            <span>{msg.time}</span>
+                            <span className="text-cyan-400 font-bold">✓✓</span>
+                          </div>
+                        )}
+                      </motion.div>
+                    ))}
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Typing indicator */}
+                <div className="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-white/5 w-max border border-white/5">
+                  <span className="text-[10px] text-slate-400">@ishki_sen is typing</span>
+                  <div className="flex space-x-1">
+                    <span className="w-1 h-1 bg-pink-400 rounded-full animate-bounce [animation-delay:-0.3s]" />
+                    <span className="w-1 h-1 bg-pink-400 rounded-full animate-bounce [animation-delay:-0.15s]" />
+                    <span className="w-1 h-1 bg-pink-400 rounded-full animate-bounce" />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Mock Message Input Bar */}
-            <div className="p-3 bg-[#11162b]/90 backdrop-blur-md border-t border-white/10 flex items-center space-x-2">
-              <div className="w-7 h-7 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center">
-                <ImageIcon className="w-3.5 h-3.5" />
+              {/* Mock Message Input Bar */}
+              <div className="p-3 bg-[#11162b]/90 backdrop-blur-md border-t border-white/10 flex items-center space-x-2">
+                <div className="w-7 h-7 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center">
+                  <ImageIcon className="w-3.5 h-3.5" />
+                </div>
+                <div className="flex-1 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 text-[11px] text-slate-400 flex items-center justify-between">
+                  <span>Message...</span>
+                  <Smile className="w-3.5 h-3.5 text-slate-400" />
+                </div>
+                <button
+                  onClick={() => playPop()}
+                  className="w-7 h-7 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 flex items-center justify-center text-white shadow-md cursor-pointer"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                </button>
               </div>
-              <div className="flex-1 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 text-[11px] text-slate-400 flex items-center justify-between">
-                <span>Message...</span>
-                <Smile className="w-3.5 h-3.5 text-slate-400" />
-              </div>
-              <button
-                onClick={() => playPop()}
-                className="w-7 h-7 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 flex items-center justify-center text-white shadow-md cursor-pointer"
-              >
-                <Send className="w-3.5 h-3.5" />
-              </button>
             </div>
           </div>
-        </div>
+        </Card3D>
       </div>
     </section>
   );

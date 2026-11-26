@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Sparkles, ArrowDown, ShieldCheck, Users, Flame } from 'lucide-react';
 import { playPop } from '../utils/sound';
+import Scene3D from './Scene3D';
 
 export default function Hero({ onOpenInvite }) {
   const [isHovered, setIsHovered] = useState(false);
@@ -14,6 +15,9 @@ export default function Hero({ onOpenInvite }) {
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-grid-pattern">
+      {/* 3D WebGL Scene in background */}
+      <Scene3D />
+
       {/* Ambient background glows */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-gradient-to-tr from-violet-600/25 via-pink-600/20 to-cyan-500/15 rounded-full blur-[110px] pointer-events-none animate-pulse-glow" />
       <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-violet-900/20 rounded-full blur-[100px] pointer-events-none" />
